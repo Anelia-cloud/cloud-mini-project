@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тапсырмалар тізімі</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5efff;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #ddd;
+        }
+
+        h1 {
+            color: #7545b5;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+            color: #777;
+        }
+
+        input {
+            padding: 12px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #7545b5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        li {
+            background: #f5efff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            list-style: none;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        a {
+            margin-left: 10px;
+            text-decoration: none;
+        }
+
+        .done {
+            color: green;
+        }
+
+        .delete {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Менің тапсырмаларым</h1>
+
+    <p>Бұлтты есептеулер — №15 зертханалық жұмыс</p>
+
+    <form method="post">
+        <input name="title"
+               placeholder="Жаңа тапсырма"
+               required>
+        <button type="submit">Қосу</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {% if task.done %}
+                <s>{{ task.title }}</s>
+            {% else %}
+                {{ task.title }}
+            {% endif %}
+
+            <a class="done"
+               href="/done/{{ loop.index0 }}">
+                Орындалды
+            </a>
+
+            <a class="delete"
+               href="/delete/{{ loop.index0 }}">
+                Жою
+            </a>
+        </li>
+        {% else %}
+        <li>Әзірге тапсырма жоқ.</li>
+        {% endfor %}
+    </ul>
+
+    <p>Орындаған: Ауесханова Анель</p>
+
+</div>
+</body>
+</html>
